@@ -25,6 +25,9 @@ class PipelineContext(BaseModel):
     # Stage 2 — RiskAgent output
     risk_profile: Optional[RiskProfile] = None
 
+    # Stage 2.5 — WebSearchAgent output
+    web_enriched_ingredients: List[str] = Field(default_factory=list)
+
     # Stage 3 — RecommendationAgent output
     alternatives: Optional[List[SaferAlternative]] = None
 

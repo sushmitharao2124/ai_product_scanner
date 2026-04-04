@@ -1,24 +1,28 @@
 """
-ScannerPipeline — coordinates the four agents in a sequential LCEL-inspired chain.
+ScannerPipeline — coordinates the five agents in a sequential LCEL-inspired chain.
 
 Data flow through PipelineContext:
-  ImageAgent  → product_name, product_category, raw_ingredients
-  RiskAgent   → risk_profile
+  ImageAgent      → product_name, product_category, raw_ingredients
+  RiskAgent       → risk_profile (local DB)
+  WebSearchAgent  → risk_profile enriched with PubChem lookups for unknown ingredients
   RecommendationAgent → alternatives
-  FormatterAgent → formatted_message
+  FormatterAgent  → formatted_message
 
 Each agent mutates the shared PipelineContext object in place.
 Errors are captured per-agent; the pipeline always returns a ScanResult.
 """
 import logging
+from typing import Optional
 
 from app.agents.image_agent import ImageAgent
 from app.agents.risk_agent import RiskAgent
+from app.agents.web_search_agent import WebSearchAgent
 from app.agents.recommendation_agent import RecommendationAgent
 from app.agents.formatter_agent import FormatterAgent
 from app.database.carcinogen_db import CarcinogenDatabase
 from app.models.pipeline import PipelineContext, ScanResult
 from app.services.open_food_facts import OpenFoodFactsClient
+from app.services.pubchem_client import PubChemClient
 from app.services.whatsapp_client import WhatsAppClient
 
 logger = logging.getLogger(__name__)
@@ -35,10 +39,12 @@ class ScannerPipeline:
         whatsapp_client: WhatsAppClient,
         off_client: OpenFoodFactsClient,
         carcinogen_db: CarcinogenDatabase,
+        pubchem_client: Optional[PubChemClient] = None,
     ):
         self._agents = [
             ImageAgent(whatsapp_client),
             RiskAgent(carcinogen_db),
+            WebSearchAgent(pubchem_client or PubChemClient()),
             RecommendationAgent(off_client),
             FormatterAgent(),
         ]

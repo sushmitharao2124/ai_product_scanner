@@ -10,6 +10,7 @@ responds to Meta within the required 20-second window.
 """
 import logging
 from contextlib import asynccontextmanager
+from typing import Optional
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
@@ -28,8 +29,8 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Singletons — created once at startup, shared across all requests
 # ---------------------------------------------------------------------------
-_whatsapp_client: WhatsAppClient | None = None
-_pipeline: ScannerPipeline | None = None
+_whatsapp_client: Optional[WhatsAppClient] = None
+_pipeline: Optional[ScannerPipeline] = None
 
 
 @asynccontextmanager
@@ -68,9 +69,9 @@ app = FastAPI(
 # ---------------------------------------------------------------------------
 @app.get("/webhook")
 async def verify_webhook(
-    hub_mode: str | None = Query(default=None, alias="hub.mode"),
-    hub_challenge: str | None = Query(default=None, alias="hub.challenge"),
-    hub_verify_token: str | None = Query(default=None, alias="hub.verify_token"),
+    hub_mode: Optional[str] = Query(default=None, alias="hub.mode"),
+    hub_challenge: Optional[str] = Query(default=None, alias="hub.challenge"),
+    hub_verify_token: Optional[str] = Query(default=None, alias="hub.verify_token"),
 ):
     if hub_mode == "subscribe" and hub_verify_token == settings.whatsapp_verify_token:
         logger.info("Webhook verification succeeded.")
