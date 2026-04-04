@@ -46,6 +46,8 @@ class ScanResult(BaseModel):
     run_id: str
     success: bool
     formatted_message: str
+    product_name: Optional[str] = None
+    product_category: Optional[str] = None
     risk_profile: Optional[RiskProfile] = None
     alternatives: Optional[List[SaferAlternative]] = None
     error_message: Optional[str] = None

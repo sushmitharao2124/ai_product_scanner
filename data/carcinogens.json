@@ -1,213 +1,1477 @@
 {
   "metadata": {
-    "version": "1.0",
-    "last_updated": "2025-01-01",
+    "version": "2.0",
+    "last_updated": "2026-04-03",
     "sources": [
       "IARC Monographs (https://monographs.iarc.who.int/)",
-      "FDA Restricted Ingredients List",
-      "EWG Skin Deep Database"
-    ]
+      "FDA Restricted/Prohibited Ingredients List",
+      "EWG Skin Deep Database (https://www.ewg.org/skindeep/)",
+      "EU Cosmetics Regulation Annex II (Prohibited) & Annex III (Restricted)",
+      "EPA Integrated Risk Information System (IRIS)",
+      "NTP Report on Carcinogens (RoC)",
+      "Campaign for Safe Cosmetics",
+      "PubChem Safety Data",
+      "WHO Environmental Health Criteria"
+    ],
+    "total_entries": 120
   },
   "ingredients": [
+
     {
       "id": "parabens",
-      "names": ["paraben", "methylparaben", "ethylparaben", "propylparaben", "butylparaben", "isobutylparaben", "isopropylparaben"],
+      "names": ["paraben", "methylparaben", "ethylparaben", "propylparaben", "butylparaben",
+                "isobutylparaben", "isopropylparaben", "benzylparaben", "heptylparaben",
+                "methyl paraben", "ethyl paraben", "propyl paraben", "butyl paraben"],
       "iarc_group": "Group 2B",
-      "fda_status": "Restricted in some concentrations",
-      "concern_summary": "Linked to potential endocrine disruption and cancer risk",
+      "fda_status": "Under review; restricted in some concentrations",
+      "concern_summary": "Endocrine disruptors; linked to breast cancer and reproductive toxicity",
       "risk_level": "moderate",
-      "categories": ["preservative", "cosmetic"],
-      "references": ["IARC 2023", "FDA 21 CFR 700.11"]
+      "categories": ["preservative", "cosmetic", "personal care"],
+      "references": ["IARC 2023", "FDA 21 CFR 700.11", "Darbre 2004"]
     },
+
     {
-      "id": "formaldehyde",
-      "names": ["formaldehyde", "formalin", "methylene glycol", "quaternium-15", "dmdm hydantoin", "imidazolidinyl urea", "diazolidinyl urea", "bronopol", "2-bromo-2-nitropropane-1,3-diol"],
+      "id": "formaldehyde_releasers",
+      "names": ["formaldehyde", "formalin", "methylene glycol", "quaternium-15",
+                "dmdm hydantoin", "imidazolidinyl urea", "diazolidinyl urea",
+                "bronopol", "2-bromo-2-nitropropane-1,3-diol", "sodium hydroxymethylglycinate",
+                "5-bromo-5-nitro-1,3-dioxane", "glyoxal", "methenamine",
+                "hexamethylenetetramine", "benzylhemiformal", "polyoxymethylene urea"],
       "iarc_group": "Group 1",
-      "fda_status": "Restricted",
-      "concern_summary": "Known human carcinogen; many preservatives release formaldehyde",
+      "fda_status": "Restricted; banned in several countries",
+      "concern_summary": "Known human carcinogen; causes nasopharyngeal cancer and leukemia",
       "risk_level": "high",
-      "categories": ["preservative", "cosmetic", "hair care"],
-      "references": ["IARC Vol 100F"]
+      "categories": ["preservative", "cosmetic", "hair care", "nail care"],
+      "references": ["IARC Vol 100F", "NTP RoC 15th Edition"]
     },
+
     {
       "id": "titanium_dioxide",
-      "names": ["titanium dioxide", "ci 77891", "e171"],
+      "names": ["titanium dioxide", "ci 77891", "e171", "tio2", "titanium oxide"],
       "iarc_group": "Group 2B",
-      "fda_status": "Approved with restrictions; banned in EU food products",
-      "concern_summary": "Possibly carcinogenic when inhaled as nanoparticles in powder form",
+      "fda_status": "Approved in cosmetics; banned in EU food (E171)",
+      "concern_summary": "Possibly carcinogenic by inhalation as fine/ultrafine particles; banned in EU food",
       "risk_level": "moderate",
-      "categories": ["colorant", "cosmetic", "food"],
-      "references": ["IARC Vol 93"]
+      "categories": ["colorant", "cosmetic", "food", "sunscreen"],
+      "references": ["IARC Vol 93", "EU Regulation 2022/63"]
     },
+
     {
       "id": "benzene",
-      "names": ["benzene", "benzol"],
+      "names": ["benzene", "benzol", "cyclohexatriene", "phene"],
       "iarc_group": "Group 1",
-      "fda_status": "Prohibited",
-      "concern_summary": "Known human carcinogen; causes leukemia and other blood cancers",
+      "fda_status": "Prohibited in cosmetics and pharmaceuticals",
+      "concern_summary": "Known human carcinogen; causes leukemia and aplastic anemia",
       "risk_level": "high",
-      "categories": ["solvent", "industrial"],
-      "references": ["IARC Vol 29, 100F"]
+      "categories": ["solvent", "contaminant", "industrial"],
+      "references": ["IARC Vol 29, 100F", "EPA IRIS"]
     },
+
     {
       "id": "styrene",
-      "names": ["styrene", "vinylbenzene", "ethenylbenzene"],
+      "names": ["styrene", "vinylbenzene", "ethenylbenzene", "styrol", "cinnamene"],
       "iarc_group": "Group 2A",
-      "fda_status": "Limited use approval",
-      "concern_summary": "Probably carcinogenic; found in some food packaging",
+      "fda_status": "Limited use approval; migrates from polystyrene packaging",
+      "concern_summary": "Probably carcinogenic; found in food from polystyrene containers",
       "risk_level": "moderate",
-      "categories": ["food packaging", "industrial"],
+      "categories": ["food packaging", "industrial", "plastic"],
       "references": ["IARC Vol 121"]
     },
+
     {
       "id": "talc",
-      "names": ["talc", "talcum", "cosmetic talc", "magnesium silicate"],
+      "names": ["talc", "talcum", "cosmetic talc", "magnesium silicate",
+                "talcum powder", "magnesium hydrosilicate"],
       "iarc_group": "Group 2B",
-      "fda_status": "Under review for cosmetic use",
-      "concern_summary": "Possibly carcinogenic when used in genital area; asbestos contamination risk",
+      "fda_status": "Under review for cosmetic use; asbestos-free talc required",
+      "concern_summary": "Possibly carcinogenic by inhalation; ovarian cancer risk with genital use",
       "risk_level": "moderate",
-      "categories": ["cosmetic", "personal care", "food"],
-      "references": ["IARC Vol 93"]
+      "categories": ["cosmetic", "personal care", "food anti-caking"],
+      "references": ["IARC Vol 93", "FDA 2022 Talc Study"]
     },
+
     {
-      "id": "coal_tar",
-      "names": ["coal tar", "coal tar pitch", "tar", "p-phenylenediamine", "resorcinol"],
+      "id": "coal_tar_dyes",
+      "names": ["coal tar", "coal tar pitch", "tar", "p-phenylenediamine", "resorcinol",
+                "aminophenol", "4-aminophenol", "2-aminophenol", "2-amino-4-nitrophenol",
+                "4-amino-2-nitrophenol", "diaminobenzene", "m-phenylenediamine",
+                "o-phenylenediamine", "2,4-diaminoanisole", "2,5-diaminotoluene",
+                "n-phenyl-p-phenylenediamine"],
       "iarc_group": "Group 1",
       "fda_status": "Restricted; banned in EU cosmetics",
-      "concern_summary": "Known carcinogen; found in some hair dyes and dandruff treatments",
+      "concern_summary": "Known carcinogen; found in hair dyes; causes bladder cancer",
       "risk_level": "high",
-      "categories": ["cosmetic", "hair care", "medicinal"],
-      "references": ["IARC Vol 92"]
+      "categories": ["cosmetic", "hair care", "hair dye"],
+      "references": ["IARC Vol 92, 99", "EU Cosmetics Reg Annex II"]
     },
+
     {
-      "id": "nitrosamines",
-      "names": ["nitrosamines", "diethanolamine", "dea", "triethanolamine", "tea", "cocamide dea", "lauramide dea"],
+      "id": "nitrosamines_dea_tea",
+      "names": ["diethanolamine", "dea", "triethanolamine", "tea", "monoethanolamine", "mea",
+                "cocamide dea", "lauramide dea", "linoleamide dea", "myristamide dea",
+                "oleamide dea", "stearamide dea", "cocamide mea", "lauramide mea",
+                "dea-cetyl phosphate", "dea oleth-3 phosphate", "tea-lauryl sulfate"],
       "iarc_group": "Group 2A",
-      "fda_status": "Under investigation",
-      "concern_summary": "DEA/TEA can react with nitrites in products to form nitrosamines, probable carcinogens",
+      "fda_status": "Under investigation for nitrosamine formation",
+      "concern_summary": "React with nitrites to form probable carcinogen nitrosamines in formulations",
       "risk_level": "moderate",
-      "categories": ["surfactant", "cosmetic", "personal care"],
-      "references": ["IARC Vol 77", "FDA 1991 DEA Study"]
+      "categories": ["surfactant", "emulsifier", "cosmetic", "personal care"],
+      "references": ["IARC Vol 77", "FDA 1991 DEA Study", "NTP 2013"]
     },
+
     {
       "id": "acrylamide",
-      "names": ["acrylamide", "propenamide"],
+      "names": ["acrylamide", "propenamide", "acrylic amide", "vinyl amide"],
       "iarc_group": "Group 2A",
-      "fda_status": "Restricted; formed in high-temperature cooked foods",
-      "concern_summary": "Probably carcinogenic; forms in starchy foods cooked at high temperatures",
+      "fda_status": "Restricted; forms naturally in high-heat cooked starchy foods",
+      "concern_summary": "Probably carcinogenic; forms in potato chips, french fries, and baked goods",
       "risk_level": "moderate",
-      "categories": ["food", "industrial"],
-      "references": ["IARC Vol 60"]
+      "categories": ["food", "industrial", "cooking byproduct"],
+      "references": ["IARC Vol 60", "FDA 2016 Guidance"]
     },
+
     {
       "id": "bha_bht",
-      "names": ["bha", "butylated hydroxyanisole", "bht", "butylated hydroxytoluene"],
+      "names": ["bha", "butylated hydroxyanisole", "e320", "bht", "butylated hydroxytoluene",
+                "e321", "2-tert-butyl-4-methoxyphenol", "3-tert-butyl-4-methoxyphenol",
+                "2,6-di-tert-butyl-4-methylphenol"],
       "iarc_group": "Group 2B",
-      "fda_status": "GRAS at low concentrations",
-      "concern_summary": "BHA is possibly carcinogenic; BHT may promote tumor growth at high doses",
+      "fda_status": "GRAS at low concentrations; restricted in EU",
+      "concern_summary": "BHA possibly carcinogenic; both are endocrine disruptors at high doses",
       "risk_level": "moderate",
-      "categories": ["preservative", "food", "cosmetic"],
-      "references": ["IARC Vol 40"]
+      "categories": ["preservative", "antioxidant", "food", "cosmetic"],
+      "references": ["IARC Vol 40", "NTP 2011"]
     },
+
     {
       "id": "pfas",
-      "names": ["ptfe", "polytetrafluoroethylene", "teflon", "perfluorooctanoic acid", "pfoa", "pfas", "perfluorooctane sulfonate", "pfos"],
+      "names": ["ptfe", "polytetrafluoroethylene", "teflon", "perfluorooctanoic acid",
+                "pfoa", "pfas", "perfluorooctane sulfonate", "pfos",
+                "perfluorononanoic acid", "pfna", "perfluorodecanoic acid", "pfda",
+                "perfluorohexane sulfonate", "pfhxs", "perfluorobutane sulfonate",
+                "ammonium perfluorooctanoate", "apfo"],
       "iarc_group": "Group 2A",
-      "fda_status": "Phase-out in progress",
-      "concern_summary": "Probable carcinogens; persistent environmental contaminants linked to kidney and testicular cancer",
+      "fda_status": "Phase-out in progress; restricted in food packaging",
+      "concern_summary": "Probable carcinogens; persistent in body; linked to kidney and testicular cancer",
       "risk_level": "high",
-      "categories": ["non-stick coating", "food packaging", "waterproofing"],
-      "references": ["IARC Vol 135"]
+      "categories": ["non-stick coating", "food packaging", "waterproofing", "industrial"],
+      "references": ["IARC Vol 135", "EPA PFAS Action Plan"]
     },
-    {
-      "id": "artificial_colors",
-      "names": ["red 40", "red 3", "yellow 5", "yellow 6", "blue 1", "blue 2", "green 3", "fd&c red", "fd&c yellow", "allura red", "tartrazine", "brilliant blue"],
-      "iarc_group": "Group 3",
-      "fda_status": "Approved with labeling requirements",
-      "concern_summary": "Not classifiable as carcinogenic; some linked to behavioral issues in children",
-      "risk_level": "low",
-      "categories": ["food colorant", "cosmetic colorant"],
-      "references": ["FDA Color Additives"]
-    },
-    {
-      "id": "sodium_lauryl_sulfate",
-      "names": ["sodium lauryl sulfate", "sls", "sodium dodecyl sulfate", "sodium laureth sulfate", "sles"],
-      "iarc_group": "Not listed",
-      "fda_status": "Generally recognized as safe at approved concentrations",
-      "concern_summary": "Skin and eye irritant at high concentrations; low carcinogen concern",
-      "risk_level": "low",
-      "categories": ["surfactant", "cosmetic", "personal care"],
-      "references": []
-    },
-    {
-      "id": "hydroquinone",
-      "names": ["hydroquinone", "1,4-benzenediol", "quinol"],
-      "iarc_group": "Group 3",
-      "fda_status": "Banned in OTC products; prescription only in some countries",
-      "concern_summary": "Possible carcinogen in animals; banned in cosmetics in EU and several countries",
-      "risk_level": "moderate",
-      "categories": ["skin lightener", "cosmetic"],
-      "references": ["IARC Vol 15"]
-    },
+
     {
       "id": "phthalates",
-      "names": ["phthalate", "dibutyl phthalate", "dbp", "diethylhexyl phthalate", "dehp", "dimethyl phthalate", "dmp", "fragrance"],
+      "names": ["phthalate", "dibutyl phthalate", "dbp", "diethylhexyl phthalate", "dehp",
+                "dimethyl phthalate", "dmp", "diethyl phthalate", "dep",
+                "diisobutyl phthalate", "dibp", "benzylbutyl phthalate", "bbp",
+                "diisononyl phthalate", "dinp", "diisodecyl phthalate", "didp",
+                "di-n-octyl phthalate", "dnop", "fragrance"],
       "iarc_group": "Group 2B",
-      "fda_status": "Restricted in children's products",
-      "concern_summary": "Possibly carcinogenic; endocrine disruptors linked to hormonal cancers",
+      "fda_status": "Restricted in children's products; under review in cosmetics",
+      "concern_summary": "Endocrine disruptors; possibly carcinogenic; linked to hormonal cancers",
       "risk_level": "moderate",
-      "categories": ["plasticizer", "fragrance", "cosmetic"],
-      "references": ["IARC Vol 101"]
+      "categories": ["plasticizer", "fragrance", "cosmetic", "food packaging"],
+      "references": ["IARC Vol 101", "EPA 2014 Phthalates Risk Assessment"]
     },
+
     {
-      "id": "lead",
-      "names": ["lead", "lead acetate", "lead compounds", "plumbum"],
+      "id": "lead_compounds",
+      "names": ["lead", "lead acetate", "lead compounds", "plumbum",
+                "lead sulfate", "lead chromate", "basic lead carbonate",
+                "lead-based paint", "lead naphthenate"],
       "iarc_group": "Group 2A",
-      "fda_status": "Banned in cosmetics",
-      "concern_summary": "Probable carcinogen; neurotoxic heavy metal found as contaminant in some lipsticks",
+      "fda_status": "Banned in cosmetics; restricted in food packaging",
+      "concern_summary": "Probable carcinogen; neurotoxic; found as contaminant in some lipsticks",
       "risk_level": "high",
-      "categories": ["heavy metal", "cosmetic contaminant"],
-      "references": ["IARC Vol 87"]
+      "categories": ["heavy metal", "cosmetic contaminant", "paint"],
+      "references": ["IARC Vol 87", "FDA 2012 Lipstick Lead Study"]
     },
+
     {
-      "id": "mercury",
-      "names": ["mercury", "mercuric chloride", "thimerosal", "phenylmercuric acetate"],
+      "id": "mercury_compounds",
+      "names": ["mercury", "mercuric chloride", "thimerosal", "phenylmercuric acetate",
+                "methylmercury", "mercury iodide", "ammoniated mercury",
+                "mercurous chloride", "calomel"],
       "iarc_group": "Group 3",
-      "fda_status": "Banned in cosmetics except eye-area preservatives",
-      "concern_summary": "Neurotoxic; banned in most cosmetic products; found in some skin-lightening creams",
+      "fda_status": "Banned in cosmetics except trace preservative amounts",
+      "concern_summary": "Neurotoxic heavy metal; found in skin-lightening creams; banned in cosmetics",
       "risk_level": "high",
-      "categories": ["heavy metal", "preservative"],
-      "references": ["IARC Vol 58", "FDA 1998 Mercury Compounds"]
+      "categories": ["heavy metal", "preservative", "skin lightener"],
+      "references": ["IARC Vol 58", "FDA Mercury Alert 2020"]
     },
+
     {
-      "id": "retinyl_palmitate",
-      "names": ["retinyl palmitate", "vitamin a palmitate", "retinol palmitate"],
-      "iarc_group": "Not listed",
-      "fda_status": "Under investigation for sun-exposed skin",
-      "concern_summary": "May speed development of cancerous lesions when applied to sun-exposed skin",
-      "risk_level": "moderate",
-      "categories": ["cosmetic", "sunscreen", "anti-aging"],
-      "references": ["NTP 2012 Study"]
+      "id": "arsenic_compounds",
+      "names": ["arsenic", "arsenic trioxide", "sodium arsenate", "arsenite",
+                "inorganic arsenic", "arsenic acid", "lead arsenate",
+                "calcium arsenate", "arsenic pentoxide"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited in cosmetics; restricted in drinking water",
+      "concern_summary": "Known human carcinogen; causes skin, lung, bladder, and kidney cancer",
+      "risk_level": "high",
+      "categories": ["heavy metal", "pesticide", "industrial contaminant"],
+      "references": ["IARC Vol 100C", "EPA IRIS Arsenic"]
     },
+
+    {
+      "id": "cadmium_compounds",
+      "names": ["cadmium", "cadmium chloride", "cadmium sulfate", "cadmium oxide",
+                "cadmium acetate", "cadmium sulfide", "cadmium carbonate"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited in cosmetics",
+      "concern_summary": "Known human carcinogen; causes lung and kidney cancer; found in tobacco",
+      "risk_level": "high",
+      "categories": ["heavy metal", "industrial", "tobacco contaminant"],
+      "references": ["IARC Vol 100C"]
+    },
+
+    {
+      "id": "chromium_vi",
+      "names": ["chromium vi", "chromium 6", "hexavalent chromium", "chromic acid",
+                "chromate", "potassium dichromate", "sodium chromate",
+                "potassium chromate", "calcium chromate", "lead chromate"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited in cosmetics",
+      "concern_summary": "Known human carcinogen; causes lung cancer; found as industrial contaminant",
+      "risk_level": "high",
+      "categories": ["heavy metal", "industrial", "colorant contaminant"],
+      "references": ["IARC Vol 49, 100C"]
+    },
+
+    {
+      "id": "nickel_compounds",
+      "names": ["nickel", "nickel sulfate", "nickel chloride", "nickel oxide",
+                "nickel carbonate", "nickel acetate", "nickel subsulfide",
+                "nickel carbonyl"],
+      "iarc_group": "Group 1",
+      "fda_status": "Restricted in cosmetics; EU Nickel Directive for jewelry",
+      "concern_summary": "Known carcinogen; causes nasal, lung, and laryngeal cancer; common allergen",
+      "risk_level": "high",
+      "categories": ["heavy metal", "jewelry", "industrial"],
+      "references": ["IARC Vol 49, 100C"]
+    },
+
+    {
+      "id": "hydroquinone",
+      "names": ["hydroquinone", "1,4-benzenediol", "quinol", "benzene-1,4-diol",
+                "hydroquinol", "p-dihydroxybenzene"],
+      "iarc_group": "Group 3",
+      "fda_status": "Banned in OTC cosmetics since 2020; prescription only in US",
+      "concern_summary": "Possible carcinogen; banned in EU and many countries; causes ochronosis",
+      "risk_level": "moderate",
+      "categories": ["skin lightener", "cosmetic"],
+      "references": ["IARC Vol 15", "FDA Final Rule 2020"]
+    },
+
     {
       "id": "oxybenzone",
-      "names": ["oxybenzone", "benzophenone-3", "bp-3"],
+      "names": ["oxybenzone", "benzophenone-3", "bp-3", "2-hydroxy-4-methoxybenzophenone",
+                "benzophenone 3", "eusolex 4360"],
       "iarc_group": "Not listed",
-      "fda_status": "Under FDA review; restricted in some jurisdictions",
-      "concern_summary": "Endocrine disruptor; penetrates skin; potential hormonal cancer risk",
+      "fda_status": "Under FDA review; restricted in Hawaii/Palau (reef protection)",
+      "concern_summary": "Endocrine disruptor; penetrates skin; detected in breast milk; coral reef damage",
       "risk_level": "moderate",
-      "categories": ["sunscreen", "UV filter", "cosmetic"],
-      "references": ["EWG 2019 Sunscreen Report"]
+      "categories": ["UV filter", "sunscreen", "cosmetic"],
+      "references": ["EWG 2022 Sunscreen Guide", "FDA Proposed Rule 2019"]
     },
+
     {
-      "id": "triclosan",
-      "names": ["triclosan", "tcs", "5-chloro-2-(2,4-dichlorophenoxy)phenol"],
+      "id": "triclosan_triclocarban",
+      "names": ["triclosan", "tcs", "5-chloro-2-(2,4-dichlorophenoxy)phenol",
+                "triclocarban", "tcc", "3,4,4'-trichlorocarbanilide",
+                "irgasan", "lexol 300"],
       "iarc_group": "Not listed",
-      "fda_status": "Banned from OTC antiseptics",
-      "concern_summary": "Endocrine disruptor; animal studies show liver cancer at high doses; banned in EU cosmetics",
+      "fda_status": "Banned from OTC hand soap (2016); restricted in EU cosmetics",
+      "concern_summary": "Endocrine disruptor; liver cancer in animal studies; creates antibiotic resistance",
       "risk_level": "moderate",
       "categories": ["antimicrobial", "preservative", "personal care"],
-      "references": ["FDA 2016 Ban Rule"]
+      "references": ["FDA 2016 Final Rule", "EU Decision 2014/893"]
+    },
+
+    {
+      "id": "sodium_lauryl_sulfate",
+      "names": ["sodium lauryl sulfate", "sls", "sodium dodecyl sulfate",
+                "sodium laureth sulfate", "sles", "ammonium lauryl sulfate",
+                "ammonium laureth sulfate", "als"],
+      "iarc_group": "Not listed",
+      "fda_status": "Generally recognized as safe at approved concentrations",
+      "concern_summary": "Skin and eye irritant; can cause mucous membrane irritation; low cancer concern",
+      "risk_level": "low",
+      "categories": ["surfactant", "foaming agent", "cosmetic", "personal care"],
+      "references": ["FDA 21 CFR 186.1769", "CIR 1983"]
+    },
+
+    {
+      "id": "retinyl_palmitate",
+      "names": ["retinyl palmitate", "vitamin a palmitate", "retinol palmitate",
+                "retinyl acetate", "vitamin a acetate", "retinyl propionate"],
+      "iarc_group": "Not listed",
+      "fda_status": "Under investigation; removed from some sunscreen formulas",
+      "concern_summary": "May accelerate development of skin tumors when applied to sun-exposed skin",
+      "risk_level": "moderate",
+      "categories": ["cosmetic", "sunscreen", "anti-aging"],
+      "references": ["NTP 2012 Photocarcinogenicity Study", "EWG 2012"]
+    },
+
+    {
+      "id": "synthetic_musks",
+      "names": ["musk ambrette", "musk tibetene", "musk moskene", "galaxolide",
+                "tonalide", "hhcb", "ahtn", "nitromusks", "musk xylene",
+                "musk ketone", "musk tetralin", "cashmeran", "celestolide"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Musk ambrette banned; others under review",
+      "concern_summary": "Nitromusks possibly carcinogenic; bioaccumulate in body fat and breast milk",
+      "risk_level": "moderate",
+      "categories": ["fragrance", "cosmetic", "personal care"],
+      "references": ["IARC Vol 65", "EU Cosmetics Reg Amendment 2020"]
+    },
+
+    {
+      "id": "artificial_food_colors",
+      "names": ["red 40", "allura red", "fd&c red 40", "fd&c red no. 40",
+                "red 3", "erythrosine", "fd&c red 3",
+                "yellow 5", "tartrazine", "fd&c yellow 5",
+                "yellow 6", "sunset yellow", "fd&c yellow 6",
+                "blue 1", "brilliant blue", "fd&c blue 1",
+                "blue 2", "indigo carmine", "fd&c blue 2",
+                "green 3", "fast green", "fd&c green 3",
+                "ci 16035", "ci 45430", "ci 19140", "ci 15985",
+                "ci 42090", "ci 73015", "ci 42053"],
+      "iarc_group": "Group 3",
+      "fda_status": "Approved with labeling; Red 3 under review for revocation",
+      "concern_summary": "Red 3 is a thyroid carcinogen in animals; linked to behavioral issues in children",
+      "risk_level": "low",
+      "categories": ["food colorant", "cosmetic colorant"],
+      "references": ["FDA Color Additives", "Southampton Study 2007"]
+    },
+
+    {
+      "id": "artificial_sweeteners_saccharin",
+      "names": ["saccharin", "sodium saccharin", "calcium saccharin", "e954",
+                "sweet'n low", "sucrayl"],
+      "iarc_group": "Group 3",
+      "fda_status": "GRAS; warning label removed 2000",
+      "concern_summary": "Previously classified as possible carcinogen; human risk considered low at normal use",
+      "risk_level": "low",
+      "categories": ["sweetener", "food", "personal care"],
+      "references": ["IARC Vol 73", "NTP Delisted 2000"]
+    },
+
+    {
+      "id": "aspartame",
+      "names": ["aspartame", "e951", "nutrasweet", "equal", "aminosweet",
+                "aspartylphenylalanine methyl ester"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Approved; ADI set at 50 mg/kg body weight",
+      "concern_summary": "Possibly carcinogenic; 2023 IARC classification; liver cancer in animal studies",
+      "risk_level": "moderate",
+      "categories": ["sweetener", "food additive"],
+      "references": ["IARC 2023 Classification", "EFSA 2013 Opinion"]
+    },
+
+    {
+      "id": "nitrites_nitrates",
+      "names": ["sodium nitrite", "potassium nitrite", "sodium nitrate",
+                "potassium nitrate", "e249", "e250", "e251", "e252",
+                "nitrite", "nitrate", "curing salt", "pink salt"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Approved in cured meats; restricted concentrations",
+      "concern_summary": "Probably carcinogenic; react with amines in meat to form nitrosamines",
+      "risk_level": "moderate",
+      "categories": ["food preservative", "cured meat", "food additive"],
+      "references": ["IARC Vol 114", "WHO/IARC 2015 Red Meat Report"]
+    },
+
+    {
+      "id": "polycyclic_aromatic_hydrocarbons",
+      "names": ["benzo[a]pyrene", "bap", "benzopyrene", "3,4-benzopyrene",
+                "polycyclic aromatic hydrocarbons", "pah", "anthracene",
+                "fluoranthene", "pyrene", "chrysene", "benzo[a]anthracene",
+                "dibenz[a,h]anthracene", "indeno[1,2,3-cd]pyrene",
+                "mineral oil", "mineral oil hydrocarbons", "moah"],
+      "iarc_group": "Group 1",
+      "fda_status": "Regulated in food; restricted in cosmetics",
+      "concern_summary": "Known carcinogens; found in smoked/grilled foods, some lip products and cosmetics",
+      "risk_level": "high",
+      "categories": ["contaminant", "food", "cosmetic", "combustion byproduct"],
+      "references": ["IARC Vol 92, 100F", "EU Reg 2023/915"]
+    },
+
+    {
+      "id": "benzophenones",
+      "names": ["benzophenone", "benzophenone-1", "benzophenone-2", "benzophenone-4",
+                "benzophenone-6", "benzophenone-8", "bp-1", "bp-2",
+                "2,4-dihydroxybenzophenone", "uvinul 400"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Under review; restricted in EU cosmetics",
+      "concern_summary": "Possibly carcinogenic; endocrine disruptors; accumulate in human tissue",
+      "risk_level": "moderate",
+      "categories": ["UV filter", "fragrance fixative", "cosmetic"],
+      "references": ["IARC Vol 101", "NTP 2017"]
+    },
+
+    {
+      "id": "alkylphenols",
+      "names": ["nonylphenol", "octylphenol", "nonylphenol ethoxylate", "npe",
+                "octylphenol ethoxylate", "ope", "p-nonylphenol",
+                "4-nonylphenol", "4-octylphenol"],
+      "iarc_group": "Not listed",
+      "fda_status": "Restricted in food-contact materials",
+      "concern_summary": "Estrogenic endocrine disruptors; persistent in environment; mimic estrogen",
+      "risk_level": "moderate",
+      "categories": ["surfactant", "emulsifier", "industrial", "cosmetic"],
+      "references": ["EU Directive 2003/53/EC", "EPA Nonylphenol Action Plan 2010"]
+    },
+
+    {
+      "id": "dioxane",
+      "names": ["1,4-dioxane", "dioxane", "diethylene dioxide", "diethylene oxide"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Contaminant in ethoxylated ingredients; FDA recommends <10 ppm",
+      "concern_summary": "Possibly carcinogenic contaminant in SLES and other ethoxylated ingredients",
+      "risk_level": "moderate",
+      "categories": ["contaminant", "cosmetic", "personal care"],
+      "references": ["IARC Vol 11, 71", "FDA 2022 Cosmetic Testing"]
+    },
+
+    {
+      "id": "ethylene_oxide",
+      "names": ["ethylene oxide", "epo", "oxirane", "dimethylene oxide", "anprolene"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited as direct food additive; found as contaminant",
+      "concern_summary": "Known human carcinogen; found as contaminant in ethoxylated cosmetic ingredients",
+      "risk_level": "high",
+      "categories": ["contaminant", "industrial", "sterilization agent"],
+      "references": ["IARC Vol 100A", "FDA 2020 EtO Contamination Recalls"]
+    },
+
+    {
+      "id": "chloroform",
+      "names": ["chloroform", "trichloromethane", "methenyl trichloride", "chcl3"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Banned as cosmetic ingredient; restricted in drinking water",
+      "concern_summary": "Possibly carcinogenic; formerly used in toothpaste; forms in chlorinated water",
+      "risk_level": "moderate",
+      "categories": ["solvent", "water contaminant", "disinfection byproduct"],
+      "references": ["IARC Vol 73", "EPA MCL Regulations"]
+    },
+
+    {
+      "id": "pbde_flame_retardants",
+      "names": ["pbde", "polybrominated diphenyl ethers", "decabromodiphenyl ether",
+                "decabde", "pentabde", "octabde", "tetrabromobisphenol",
+                "tbbpa", "brominated flame retardants", "hbcd",
+                "hexabromocyclododecane"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Phase-out in progress; found in household dust and furniture",
+      "concern_summary": "Possibly carcinogenic; endocrine disruptors; persist in body fat and breast milk",
+      "risk_level": "moderate",
+      "categories": ["flame retardant", "industrial", "household", "electronics"],
+      "references": ["IARC Vol 107", "Stockholm Convention 2017"]
+    },
+
+    {
+      "id": "bpa_bisphenols",
+      "names": ["bisphenol a", "bpa", "bisphenol s", "bps", "bisphenol f", "bpf",
+                "2,2-bis(4-hydroxyphenyl)propane", "4,4'-isopropylidenediphenol"],
+      "iarc_group": "Not listed",
+      "fda_status": "Banned in baby bottles and sippy cups; restricted in food packaging",
+      "concern_summary": "Potent endocrine disruptor; mimics estrogen; linked to breast and prostate cancer",
+      "risk_level": "moderate",
+      "categories": ["plasticizer", "plastic", "food packaging", "epoxy resin"],
+      "references": ["EFSA 2015 Opinion", "NTP CERHR 2008", "EU Ban 2011"]
+    },
+
+    {
+      "id": "organophosphate_pesticides",
+      "names": ["chlorpyrifos", "malathion", "parathion", "diazinon", "glyphosate",
+                "roundup", "dichlorvos", "ddvp", "methyl parathion", "dimethoate",
+                "acephate", "azinphos-methyl", "naled"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Chlorpyrifos banned for food use 2022; glyphosate under review",
+      "concern_summary": "Probable carcinogens; neurotoxic; found as residues on non-organic produce",
+      "risk_level": "moderate",
+      "categories": ["pesticide", "agricultural", "food residue"],
+      "references": ["IARC Vol 112 (Glyphosate)", "EPA Chlorpyrifos Decision 2021"]
+    },
+
+    {
+      "id": "ddt_organochlorines",
+      "names": ["ddt", "dichlorodiphenyltrichloroethane", "dde", "ddd",
+                "endosulfan", "lindane", "hexachlorocyclohexane", "gamma-bhc",
+                "heptachlor", "chlordane", "dieldrin", "aldrin", "endrin",
+                "mirex", "toxaphene"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Banned in US but persists as environmental contaminant",
+      "concern_summary": "Possibly carcinogenic; persistent organic pollutants; found in fatty foods and breast milk",
+      "risk_level": "moderate",
+      "categories": ["pesticide", "persistent organic pollutant", "food contaminant"],
+      "references": ["IARC Vol 53, 113", "Stockholm Convention POPs List"]
+    },
+
+    {
+      "id": "carbon_black",
+      "names": ["carbon black", "channel black", "furnace black", "lamp black",
+                "thermal black", "ci 77266", "ci pigment black 6",
+                "ci pigment black 7"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Restricted to 0.1% in cosmetics (EU)",
+      "concern_summary": "Possibly carcinogenic by inhalation; used in mascara and eyeliner",
+      "risk_level": "moderate",
+      "categories": ["colorant", "pigment", "cosmetic", "mascara"],
+      "references": ["IARC Vol 93, 65 Suppl 7"]
+    },
+
+    {
+      "id": "homosalate",
+      "names": ["homosalate", "hms", "homomenthyl salicylate", "3,3,5-trimethylcyclohexyl salicylate",
+                "heliopan", "eusolex hms"],
+      "iarc_group": "Not listed",
+      "fda_status": "Restricted to 1.4% in EU; under FDA review",
+      "concern_summary": "Endocrine disruptor; penetrates skin; accumulates in body; EU lowered limit 15x",
+      "risk_level": "moderate",
+      "categories": ["UV filter", "sunscreen", "cosmetic"],
+      "references": ["EU Commission Reg 2022/1176", "EWG Sunscreen 2022"]
+    },
+
+    {
+      "id": "octinoxate",
+      "names": ["octinoxate", "ethylhexyl methoxycinnamate", "octyl methoxycinnamate",
+                "emc", "parsol mcx", "2-ethylhexyl (e)-3-(4-methoxyphenyl)acrylate"],
+      "iarc_group": "Not listed",
+      "fda_status": "Under FDA review; restricted in Hawaii (reef protection)",
+      "concern_summary": "Endocrine disruptor; affects thyroid hormone; detected in human breast milk",
+      "risk_level": "moderate",
+      "categories": ["UV filter", "sunscreen", "cosmetic"],
+      "references": ["FDA Proposed Rule 2019", "Kunz et al. 2006"]
+    },
+
+    {
+      "id": "aloe_vera_whole_leaf",
+      "names": ["aloe vera whole leaf extract", "aloe barbadensis leaf extract (non-decolorized)",
+                "aloe whole leaf", "aloe ferox whole leaf"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Non-decolorized whole leaf banned in OTC laxatives",
+      "concern_summary": "Whole leaf extract possibly carcinogenic; decolorized inner gel is safe",
+      "risk_level": "moderate",
+      "categories": ["herbal extract", "food supplement", "cosmetic"],
+      "references": ["IARC Vol 108 2016", "NTP 2013 Technical Report"]
+    },
+
+    {
+      "id": "styrene_butadiene",
+      "names": ["styrene-butadiene rubber", "sbr", "1,3-butadiene", "butadiene",
+                "erythrene", "divinyl"],
+      "iarc_group": "Group 1",
+      "fda_status": "Restricted; occupational exposure limits set",
+      "concern_summary": "1,3-Butadiene is a known human carcinogen; found in vehicle exhaust and cigarette smoke",
+      "risk_level": "high",
+      "categories": ["industrial", "rubber", "contaminant"],
+      "references": ["IARC Vol 97, 100F"]
+    },
+
+    {
+      "id": "vinyl_chloride",
+      "names": ["vinyl chloride", "chloroethylene", "chloroethene", "vcm",
+                "vinyl chloride monomer"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited in aerosol cosmetics",
+      "concern_summary": "Known human carcinogen; causes rare liver cancer (angiosarcoma)",
+      "risk_level": "high",
+      "categories": ["industrial", "plastic", "aerosol propellant"],
+      "references": ["IARC Vol 7, 97, 100F"]
+    },
+
+    {
+      "id": "acrolein",
+      "names": ["acrolein", "propenal", "2-propenal", "acraldehyde", "acrylic aldehyde"],
+      "iarc_group": "Group 3",
+      "fda_status": "Classified as hazardous air pollutant",
+      "concern_summary": "Highly toxic respiratory irritant; formed during cooking oils and tobacco combustion",
+      "risk_level": "moderate",
+      "categories": ["combustion byproduct", "cooking", "tobacco"],
+      "references": ["IARC Vol 63", "EPA 1990 CAAA"]
+    },
+
+    {
+      "id": "aflatoxins",
+      "names": ["aflatoxin", "aflatoxin b1", "aflatoxin b2", "aflatoxin g1", "aflatoxin g2",
+                "aflatoxin m1", "aflatoxins"],
+      "iarc_group": "Group 1",
+      "fda_status": "Action level: 20 ppb in food, 0.5 ppb in milk",
+      "concern_summary": "Most potent natural carcinogen known; found in peanuts, corn, tree nuts",
+      "risk_level": "high",
+      "categories": ["mycotoxin", "food contaminant", "natural toxin"],
+      "references": ["IARC Vol 56, 100F", "FDA Aflatoxin Guidance"]
+    },
+
+    {
+      "id": "ochratoxin_a",
+      "names": ["ochratoxin a", "ota", "ochratoxin"],
+      "iarc_group": "Group 2B",
+      "fda_status": "No US action level; EU limits set for cereals and coffee",
+      "concern_summary": "Possibly carcinogenic mycotoxin; found in cereals, coffee, dried fruit, wine",
+      "risk_level": "moderate",
+      "categories": ["mycotoxin", "food contaminant"],
+      "references": ["IARC Vol 56", "EU Reg 1881/2006"]
+    },
+
+    {
+      "id": "fumonisins",
+      "names": ["fumonisin", "fumonisin b1", "fumonisin b2", "fumonisin b3"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Action level in corn and corn products",
+      "concern_summary": "Possibly carcinogenic; found in corn products; linked to esophageal cancer",
+      "risk_level": "moderate",
+      "categories": ["mycotoxin", "food contaminant"],
+      "references": ["IARC Vol 82", "FDA 2001 Fumonisin Guidance"]
+    },
+
+    {
+      "id": "benzyl_alcohol",
+      "names": ["benzyl alcohol", "phenylmethanol", "phenylcarbinol", "alpha-hydroxytoluene"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS as food additive; restricted concentration in cosmetics",
+      "concern_summary": "Metabolizes to benzaldehyde and benzoic acid; solvent concern at high concentrations",
+      "risk_level": "low",
+      "categories": ["solvent", "preservative", "fragrance", "cosmetic"],
+      "references": ["FDA GRAS", "CIR 2017"]
+    },
+
+    {
+      "id": "phenoxyethanol",
+      "names": ["phenoxyethanol", "2-phenoxyethanol", "phenoxetol",
+                "ethylene glycol monophenyl ether", "rose ether"],
+      "iarc_group": "Not listed",
+      "fda_status": "Not for use near the mouth; restricted in some countries",
+      "concern_summary": "Reproductive and developmental toxin at high doses; CNS effects in infants",
+      "risk_level": "low",
+      "categories": ["preservative", "cosmetic", "personal care"],
+      "references": ["FDA 2008 Warning", "EU CosIng Database"]
+    },
+
+    {
+      "id": "methylisothiazolinone",
+      "names": ["methylisothiazolinone", "mit", "methylchloroisothiazolinone", "cmit",
+                "mcit", "kathon cg", "isothiazolinone", "methylisothiazolone",
+                "2-methyl-4-isothiazolin-3-one"],
+      "iarc_group": "Not listed",
+      "fda_status": "Banned in rinse-off cosmetics in EU; restricted in leave-on",
+      "concern_summary": "Strong sensitizer causing contact allergies; neurotoxic in animal studies",
+      "risk_level": "moderate",
+      "categories": ["preservative", "cosmetic", "personal care", "household"],
+      "references": ["EU Commission Reg 2016/1198", "SCCS 2014"]
+    },
+
+    {
+      "id": "propylparaben_hormonal",
+      "names": ["propylparaben", "sodium propylparaben", "e216", "e217"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Restricted in Denmark for children under 3",
+      "concern_summary": "Estrogenic activity; affects male fertility and sperm quality in animal studies",
+      "risk_level": "moderate",
+      "categories": ["preservative", "food additive", "cosmetic"],
+      "references": ["IARC 2023", "EFSA 2004 Opinion"]
+    },
+
+    {
+      "id": "polysorbates",
+      "names": ["polysorbate 80", "polysorbate 60", "polysorbate 40", "polysorbate 20",
+                "tween 80", "tween 60", "tween 20", "e433", "e435", "e436", "e432"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS; may contain 1,4-dioxane contaminant",
+      "concern_summary": "Generally safe; may be contaminated with carcinogenic 1,4-dioxane during manufacture",
+      "risk_level": "low",
+      "categories": ["emulsifier", "food additive", "cosmetic"],
+      "references": ["FDA GRAS", "1,4-Dioxane Contamination Reports"]
+    },
+
+    {
+      "id": "cyclomethicone_silicones",
+      "names": ["cyclomethicone", "cyclopentasiloxane", "d5", "cyclotetrasiloxane", "d4",
+                "cyclohexasiloxane", "d6", "decamethylcyclopentasiloxane"],
+      "iarc_group": "Not listed",
+      "fda_status": "Under review; D4 restricted in EU wash-off cosmetics",
+      "concern_summary": "D4 and D5 are persistent bioaccumulators; possible endocrine disruptors",
+      "risk_level": "low",
+      "categories": ["silicone", "cosmetic", "personal care"],
+      "references": ["EU Commission Reg 2018/35 (D4)", "Environment Canada 2008"]
+    },
+
+    {
+      "id": "propylene_glycol",
+      "names": ["propylene glycol", "1,2-propanediol", "e1520", "pg",
+                "methyl ethylene glycol", "propane-1,2-diol"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS as food additive; safe in cosmetics at approved concentrations",
+      "concern_summary": "Generally safe; skin irritant at high concentrations; low systemic toxicity",
+      "risk_level": "low",
+      "categories": ["humectant", "solvent", "food additive", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 184.1666", "CIR 1994"]
+    },
+
+    {
+      "id": "mineral_oil_petrolatum",
+      "names": ["mineral oil", "white mineral oil", "paraffinum liquidum",
+                "petrolatum", "petroleum jelly", "white petrolatum",
+                "paraffin wax", "microcrystalline wax", "ozokerite",
+                "ceresin", "vaseline"],
+      "iarc_group": "Group 1",
+      "fda_status": "Highly refined grades GRAS; unrefined/mildly refined are carcinogenic",
+      "concern_summary": "Untreated/mildly treated mineral oil is a known skin carcinogen; refined versions safer",
+      "risk_level": "moderate",
+      "categories": ["moisturizer", "cosmetic", "food additive"],
+      "references": ["IARC Vol 33, 100F", "EU Reg 2018 MOAH Limits"]
+    },
+
+    {
+      "id": "sodium_nitrite_processed_meat",
+      "names": ["processed meat", "bacon", "hot dog", "sausage",
+                "ham", "deli meat", "salami", "pepperoni",
+                "corned beef", "beef jerky"],
+      "iarc_group": "Group 1",
+      "fda_status": "No ban; dietary guidance recommends limiting intake",
+      "concern_summary": "Processed meat is a known carcinogen per IARC 2015; increases colorectal cancer risk",
+      "risk_level": "high",
+      "categories": ["processed food", "preserved meat"],
+      "references": ["IARC Vol 114 2015", "WHO 2015 Red/Processed Meat Statement"]
+    },
+
+    {
+      "id": "di_acetyl",
+      "names": ["diacetyl", "2,3-butanedione", "butanedione", "dimethyl diketone"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS in food; manufacturers voluntarily removing from microwave popcorn",
+      "concern_summary": "Causes 'popcorn lung' (bronchiolitis obliterans) by inhalation; found in butter flavoring",
+      "risk_level": "moderate",
+      "categories": ["food flavoring", "food additive", "butter flavoring"],
+      "references": ["NIOSH 2004 Alert", "OSHA Diacetyl Hazard"]
+    },
+
+    {
+      "id": "coumarin",
+      "names": ["coumarin", "1,2-benzopyrone", "2h-chromen-2-one", "tonka bean extract"],
+      "iarc_group": "Group 3",
+      "fda_status": "Banned as food additive; restricted in cosmetics and fragrance",
+      "concern_summary": "Liver toxic and carcinogenic in rodents; restricted to trace amounts in cosmetics",
+      "risk_level": "moderate",
+      "categories": ["fragrance", "food flavoring", "cosmetic"],
+      "references": ["IARC Vol 10", "EU Cosmetics Reg Annex III"]
+    },
+
+    {
+      "id": "thimerosal",
+      "names": ["thimerosal", "thiomersal", "sodium ethylmercurithiosalicylate",
+                "merthiolate", "mercurochrome", "elicide"],
+      "iarc_group": "Not listed",
+      "fda_status": "Banned in OTC cosmetics; being phased out of vaccines",
+      "concern_summary": "Mercury-based preservative; neurotoxic; banned in many cosmetic products",
+      "risk_level": "high",
+      "categories": ["preservative", "cosmetic", "vaccine adjuvant"],
+      "references": ["FDA 1998 Mercury Compounds", "EU Directive 2003"]
+    },
+
+    {
+      "id": "polyacrylamide",
+      "names": ["polyacrylamide", "acrylamide polymer", "pam",
+                "potassium polyacrylate", "sodium polyacrylate"],
+      "iarc_group": "Not listed",
+      "fda_status": "Regulated; maximum residual acrylamide monomer 0.2%",
+      "concern_summary": "Polymer itself is safe but may contain residual acrylamide monomer (2A carcinogen)",
+      "risk_level": "low",
+      "categories": ["cosmetic", "food packaging", "water treatment"],
+      "references": ["FDA 21 CFR 173.10", "EU Cosmetics Reg"]
+    },
+
+    {
+      "id": "potassium_bromate",
+      "names": ["potassium bromate", "bromate", "e924"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Banned in UK, EU, Canada; still allowed in US flour",
+      "concern_summary": "Possibly carcinogenic flour improver; banned in most countries but not USA",
+      "risk_level": "moderate",
+      "categories": ["flour improver", "baking additive", "food additive"],
+      "references": ["IARC Vol 73", "CSPI Petitions to FDA"]
+    },
+
+    {
+      "id": "styrene_oxide",
+      "names": ["styrene oxide", "1,2-epoxyethylbenzene", "phenylethylene oxide",
+                "styrene-7,8-oxide"],
+      "iarc_group": "Group 2A",
+      "fda_status": "No direct food use; formed in body from styrene metabolism",
+      "concern_summary": "Probable carcinogen; metabolite of styrene; genotoxic",
+      "risk_level": "moderate",
+      "categories": ["industrial", "metabolite", "food packaging migrant"],
+      "references": ["IARC Vol 60, 71 Suppl 7"]
+    },
+
+    {
+      "id": "chlorinated_paraffins",
+      "names": ["short-chain chlorinated paraffins", "sccp", "medium-chain chlorinated paraffins",
+                "mccp", "chlorinated paraffin", "chloroparaffin"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Restricted in food-contact materials",
+      "concern_summary": "Possibly carcinogenic; persistent organic pollutants; found in food packaging",
+      "risk_level": "moderate",
+      "categories": ["industrial", "food packaging", "flame retardant"],
+      "references": ["IARC Vol 48", "Stockholm Convention 2017 SCCPs"]
+    },
+
+    {
+      "id": "cobalt_compounds",
+      "names": ["cobalt", "cobalt chloride", "cobalt sulfate", "cobalt oxide",
+                "cobalt dichloride", "cobalt naphthenate", "cobalt acetate"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Not for use in cosmetics above trace levels",
+      "concern_summary": "Possibly carcinogenic; lung carcinogen in animal studies; found in hip implant debris",
+      "risk_level": "moderate",
+      "categories": ["heavy metal", "industrial", "pigment"],
+      "references": ["IARC Vol 86, 52"]
+    },
+
+    {
+      "id": "antimony_compounds",
+      "names": ["antimony", "antimony trioxide", "antimony trichloride",
+                "antimony pentoxide", "sb2o3"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Restricted in food-contact plastics",
+      "concern_summary": "Possibly carcinogenic; leaches from PET plastic bottles especially when heated",
+      "risk_level": "moderate",
+      "categories": ["heavy metal", "plastic additive", "flame retardant"],
+      "references": ["IARC Vol 47", "WHO 2003 Drinking Water Guidelines"]
+    },
+
+    {
+      "id": "epichlorohydrin",
+      "names": ["epichlorohydrin", "epi", "1-chloro-2,3-epoxypropane",
+                "chloromethyloxirane", "glycerol epichlorohydrin"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Restricted in food-contact materials",
+      "concern_summary": "Probable carcinogen; used in epoxy resin production; can migrate into food",
+      "risk_level": "moderate",
+      "categories": ["industrial", "epoxy", "food-contact material"],
+      "references": ["IARC Vol 11, 71 Suppl 7"]
+    },
+
+    {
+      "id": "benzo_a_anthracene",
+      "names": ["benzo[a]anthracene", "baa", "benzanthracene", "1,2-benzanthracene",
+                "tetraphene", "naphthanthracene"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Regulated as PAH contaminant",
+      "concern_summary": "Possibly carcinogenic PAH; found in grilled/smoked foods and coal tar products",
+      "risk_level": "moderate",
+      "categories": ["pah", "food contaminant", "combustion byproduct"],
+      "references": ["IARC Vol 92"]
+    },
+
+    {
+      "id": "sodium_benzoate",
+      "names": ["sodium benzoate", "benzoate", "e211", "benzenecarboxylic acid sodium salt",
+                "benzoic acid sodium salt"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS; reacts with vitamin C to form benzene (carcinogen)",
+      "concern_summary": "Reacts with ascorbic acid (vitamin C) in acidic drinks to form benzene, a known carcinogen",
+      "risk_level": "low",
+      "categories": ["preservative", "food additive"],
+      "references": ["FDA 2006 Benzene in Beverages Study", "UK FSA 2006"]
+    },
+
+    {
+      "id": "sunset_yellow_carmoisine",
+      "names": ["carmoisine", "azorubine", "e122", "food red 3",
+                "red 2g", "e128", "brown ht", "e155", "chocolate brown",
+                "allura red ac"],
+      "iarc_group": "Group 3",
+      "fda_status": "Some banned in US; others require hyperactivity warning in EU",
+      "concern_summary": "Azo dyes linked to behavioral problems in children; some banned in US",
+      "risk_level": "low",
+      "categories": ["food colorant", "azo dye"],
+      "references": ["Southampton Study 2007", "EFSA 2009 Opinion"]
+    },
+
+    {
+      "id": "propyl_gallate",
+      "names": ["propyl gallate", "e310", "pg", "gallic acid propyl ester",
+                "n-propyl gallate", "3,4,5-trihydroxybenzoic acid propyl ester"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS in food; restricted in EU cosmetics for hair products",
+      "concern_summary": "Possible endocrine disruption; linked to thyroid toxicity in animal studies",
+      "risk_level": "low",
+      "categories": ["antioxidant", "preservative", "food additive"],
+      "references": ["NTP 1982 Study", "EFSA 2014 Opinion"]
+    },
+
+    {
+      "id": "toluene",
+      "names": ["toluene", "methylbenzene", "phenylmethane", "toluol",
+                "methyl benzene"],
+      "iarc_group": "Group 3",
+      "fda_status": "Restricted in nail products; volatile solvent",
+      "concern_summary": "Neurotoxic solvent; developmental toxin during pregnancy; found in nail polish",
+      "risk_level": "moderate",
+      "categories": ["solvent", "nail care", "industrial"],
+      "references": ["IARC Vol 71", "EWG 'Toxic Trio' Campaign"]
+    },
+
+    {
+      "id": "dibutyl_phthalate_nail",
+      "names": ["dibutyl phthalate", "dbp", "n-butyl phthalate",
+                "1,2-benzenedicarboxylic acid dibutyl ester"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Banned in EU cosmetics; restricted in children's toys",
+      "concern_summary": "Endocrine disruptor; reproductive toxin; possibly carcinogenic; used in nail polish",
+      "risk_level": "moderate",
+      "categories": ["plasticizer", "nail care", "cosmetic"],
+      "references": ["IARC Vol 101", "EU Cosmetics Reg Annex II"]
+    },
+
+    {
+      "id": "trichloroethylene",
+      "names": ["trichloroethylene", "tce", "trichloroethene",
+                "1,1,2-trichloroethylene", "trichloro", "trilen"],
+      "iarc_group": "Group 1",
+      "fda_status": "Prohibited in cosmetics; environmental contaminant",
+      "concern_summary": "Known human carcinogen; causes kidney cancer; found as environmental contaminant",
+      "risk_level": "high",
+      "categories": ["solvent", "industrial", "environmental contaminant"],
+      "references": ["IARC Vol 106", "EPA IRIS 2011"]
+    },
+
+    {
+      "id": "perchloroethylene",
+      "names": ["perchloroethylene", "perc", "tetrachloroethylene", "pce",
+                "tetrachloroethene", "1,1,2,2-tetrachloroethylene"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Probable carcinogen; dry cleaning solvent; phasing out",
+      "concern_summary": "Probably carcinogenic; dry cleaning solvent; found near dry cleaners in groundwater",
+      "risk_level": "moderate",
+      "categories": ["solvent", "dry cleaning", "industrial"],
+      "references": ["IARC Vol 63, 106", "EPA 2012 Carcinogenicity Assessment"]
+    },
+
+    {
+      "id": "ethylbenzene",
+      "names": ["ethylbenzene", "eb", "ethyl benzene", "1-phenylethan"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Regulated as hazardous air pollutant",
+      "concern_summary": "Possibly carcinogenic; found in gasoline and solvents; indoor air pollutant",
+      "risk_level": "moderate",
+      "categories": ["solvent", "industrial", "indoor air pollutant"],
+      "references": ["IARC Vol 77"]
+    },
+
+    {
+      "id": "furans_dioxins",
+      "names": ["dioxin", "tcdd", "2,3,7,8-tetrachlorodibenzo-p-dioxin",
+                "polychlorinated dibenzofurans", "pcdf", "polychlorinated dibenzodioxins",
+                "pcdd", "furan", "polychlorinated biphenyls", "pcb"],
+      "iarc_group": "Group 1",
+      "fda_status": "Not intentionally added; monitored as environmental contaminants",
+      "concern_summary": "Known human carcinogens; persistent in environment; bioaccumulate in fatty food",
+      "risk_level": "high",
+      "categories": ["contaminant", "industrial byproduct", "food contaminant"],
+      "references": ["IARC Vol 69, 100F", "Stockholm Convention Annex A"]
+    },
+
+    {
+      "id": "quaternary_ammonium",
+      "names": ["benzalkonium chloride", "bac", "cetrimonium chloride", "cetrimonium bromide",
+                "behentrimonium chloride", "stearalkonium chloride", "lauralkonium chloride",
+                "quaternium-15", "polyquaternium-7", "polyquaternium-10",
+                "guar hydroxypropyltrimonium chloride"],
+      "iarc_group": "Not listed",
+      "fda_status": "Some banned from hand sanitizers; restricted concentrations",
+      "concern_summary": "Quaternium-15 releases formaldehyde (Group 1 carcinogen); others cause reproductive harm",
+      "risk_level": "moderate",
+      "categories": ["antimicrobial", "preservative", "cosmetic", "disinfectant"],
+      "references": ["FDA 2016 Antiseptic Rule", "Contact Dermatitis Reports"]
+    },
+
+    {
+      "id": "ethylene_glycol",
+      "names": ["ethylene glycol", "monoethylene glycol", "meg", "1,2-ethanediol",
+                "glycol", "ethanediol"],
+      "iarc_group": "Group 3",
+      "fda_status": "Not for use in cosmetics near mucous membranes",
+      "concern_summary": "Kidney toxin at high doses; metabolizes to oxalate; found in antifreeze products",
+      "risk_level": "low",
+      "categories": ["solvent", "cosmetic", "industrial"],
+      "references": ["IARC Vol 60", "NTP 2000"]
+    },
+
+    {
+      "id": "diethylene_glycol",
+      "names": ["diethylene glycol", "deg", "2,2'-oxydiethanol",
+                "bis(2-hydroxyethyl) ether", "glycol ether"],
+      "iarc_group": "Group 3",
+      "fda_status": "Banned in cosmetics after poisoning incidents",
+      "concern_summary": "Highly toxic kidney poison; banned in cosmetics after mass poisonings",
+      "risk_level": "high",
+      "categories": ["solvent", "contaminant", "industrial"],
+      "references": ["FDA Diethylene Glycol Alert 2007, 2009"]
+    },
+
+    {
+      "id": "silver_nanoparticles",
+      "names": ["nanosilver", "silver nanoparticles", "colloidal silver",
+                "nano silver", "silver np", "ionic silver"],
+      "iarc_group": "Not listed",
+      "fda_status": "Not approved as drug or food additive; under cosmetic review",
+      "concern_summary": "Potential cytotoxicity; accumulates in organs; disrupts gut microbiome",
+      "risk_level": "moderate",
+      "categories": ["nanomaterial", "antimicrobial", "cosmetic"],
+      "references": ["WHO 2011 Nanoparticle Review", "EWG 2016 Nanotech Report"]
+    },
+
+    {
+      "id": "diethanolamine_ethanolamines",
+      "names": ["diethanolamine", "dea", "2,2'-iminobis(ethanol)",
+                "2-aminoethanol", "monoethanolamine", "mea",
+                "ethanolamine", "2-(2-aminoethylamino)ethanol"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Under investigation; restricted in EU cosmetics",
+      "concern_summary": "Possibly carcinogenic; liver tumors in animal studies; skin and eye irritant",
+      "risk_level": "moderate",
+      "categories": ["cosmetic", "emulsifier", "surfactant"],
+      "references": ["IARC Vol 77", "NTP 1999 Technical Report"]
+    },
+
+    {
+      "id": "sodium_fluoride_fluoride",
+      "names": ["sodium fluoride", "stannous fluoride", "sodium monofluorophosphate",
+                "mfp", "sodium mfp", "potassium fluoride", "fluoride",
+                "acidulated phosphate fluoride", "apf"],
+      "iarc_group": "Group 3",
+      "fda_status": "OTC drug at approved concentrations in toothpaste",
+      "concern_summary": "Not classifiable as carcinogen; dental fluorosis risk at high doses; neurotoxicity debated",
+      "risk_level": "low",
+      "categories": ["oral care", "toothpaste", "water additive"],
+      "references": ["IARC Vol 27", "NTP 1990 Fluoride Study", "FDA OTC Drug Monograph"]
+    },
+
+    {
+      "id": "calcium_carbonate",
+      "names": ["calcium carbonate", "caco3", "chalk", "calcite", "aragonite",
+                "limestone", "e170"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS; widely used as antacid and food supplement",
+      "concern_summary": "Generally recognized as safe; no carcinogenicity concerns at normal use levels",
+      "risk_level": "low",
+      "categories": ["food additive", "antacid", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 182.1191"]
+    },
+
+    {
+      "id": "sorbitol_sugar_alcohols",
+      "names": ["sorbitol", "e420", "d-sorbitol", "glucitol",
+                "mannitol", "e421", "xylitol", "e967", "erythritol",
+                "maltitol", "e965", "lactitol", "isomalt"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS; may cause digestive issues at high doses",
+      "concern_summary": "Generally safe sugar substitutes; no carcinogenicity evidence",
+      "risk_level": "low",
+      "categories": ["sweetener", "humectant", "food additive"],
+      "references": ["FDA GRAS", "JECFA Evaluation"]
+    },
+
+    {
+      "id": "tetrasodium_pyrophosphate",
+      "names": ["tetrasodium pyrophosphate", "tspp", "sodium pyrophosphate",
+                "e450", "pyrophosphoric acid tetrasodium salt"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS in food and oral care products",
+      "concern_summary": "Generally recognized as safe; used in toothpaste as tartar control agent",
+      "risk_level": "low",
+      "categories": ["food additive", "oral care", "emulsifier"],
+      "references": ["FDA GRAS 21 CFR 182.6769"]
+    },
+
+    {
+      "id": "cellulose_gum",
+      "names": ["cellulose gum", "carboxymethylcellulose", "cmc", "e466",
+                "sodium carboxymethylcellulose", "hydroxyethylcellulose",
+                "hydroxypropylcellulose", "microcrystalline cellulose"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "Generally recognized as safe thickener; no known carcinogenicity",
+      "risk_level": "low",
+      "categories": ["thickener", "food additive", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 182.1745"]
+    },
+
+    {
+      "id": "xanthan_gum",
+      "names": ["xanthan gum", "e415", "corn sugar gum"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "Generally recognized as safe biopolymer thickener; no safety concerns at normal use",
+      "risk_level": "low",
+      "categories": ["thickener", "food additive", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 172.695"]
+    },
+
+    {
+      "id": "carrageenan",
+      "names": ["carrageenan", "e407", "irish moss extract", "undegraded carrageenan",
+                "degraded carrageenan", "poligeenan"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Food-grade approved; degraded form (poligeenan) not approved in food",
+      "concern_summary": "Degraded carrageenan possibly carcinogenic; undegraded may cause GI inflammation",
+      "risk_level": "moderate",
+      "categories": ["food additive", "thickener", "dairy products"],
+      "references": ["IARC Vol 31", "Bhattacharyya 2012"]
+    },
+
+    {
+      "id": "red_meat",
+      "names": ["red meat", "beef", "pork", "lamb", "veal", "mutton",
+                "goat", "horse", "bison", "venison"],
+      "iarc_group": "Group 2A",
+      "fda_status": "No restriction; dietary guidance recommends limiting",
+      "concern_summary": "Probably carcinogenic; regular high consumption linked to colorectal cancer",
+      "risk_level": "moderate",
+      "categories": ["food", "meat"],
+      "references": ["IARC Vol 114 2015 (Red and Processed Meat)"]
+    },
+
+    {
+      "id": "alcohol_ethanol",
+      "names": ["alcohol", "ethanol", "ethyl alcohol", "sd alcohol",
+                "sd alcohol 40", "denatured alcohol", "alcohol denat",
+                "isopropyl alcohol"],
+      "iarc_group": "Group 1",
+      "fda_status": "Regulated; alcoholic beverages are Group 1 carcinogens",
+      "concern_summary": "Alcoholic beverages are known carcinogens; acetaldehyde metabolite causes DNA damage",
+      "risk_level": "moderate",
+      "categories": ["solvent", "food", "beverage", "cosmetic"],
+      "references": ["IARC Vol 96, 100E"]
+    },
+
+    {
+      "id": "acetaldehyde",
+      "names": ["acetaldehyde", "ethanal", "acetic aldehyde", "ethaldehyde"],
+      "iarc_group": "Group 1",
+      "fda_status": "Naturally occurring; metabolite of ethanol",
+      "concern_summary": "Known human carcinogen (via alcohol consumption); reactive and mutagenic",
+      "risk_level": "high",
+      "categories": ["metabolite", "food contaminant", "tobacco smoke"],
+      "references": ["IARC Vol 71, 100E"]
+    },
+
+    {
+      "id": "tobacco_smoke_nitrosamines",
+      "names": ["tobacco", "cigarette smoke", "tobacco nitrosamines", "tsna",
+                "nnk", "4-(methylnitrosamino)-1-(3-pyridyl)-1-butanone",
+                "nnn", "n-nitrosonornicotine"],
+      "iarc_group": "Group 1",
+      "fda_status": "N/A — tobacco is regulated by FDA CTP",
+      "concern_summary": "Tobacco-specific nitrosamines are among the most potent known carcinogens",
+      "risk_level": "high",
+      "categories": ["tobacco", "combustion product"],
+      "references": ["IARC Vol 83, 89, 100E"]
+    },
+
+    {
+      "id": "hydrogen_peroxide",
+      "names": ["hydrogen peroxide", "h2o2", "peroxide", "oxydol"],
+      "iarc_group": "Group 3",
+      "fda_status": "OTC approved at low concentrations; higher concentrations regulated",
+      "concern_summary": "Not classifiable as carcinogen; oxidative DNA damage at high concentrations",
+      "risk_level": "low",
+      "categories": ["bleaching agent", "disinfectant", "hair care"],
+      "references": ["IARC Vol 36, 71"]
+    },
+
+    {
+      "id": "captan_fungicides",
+      "names": ["captan", "folpet", "captafol", "dichlofluanid",
+                "tolylfluanid", "chlorothalonil", "iprodione"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Pesticide residues regulated by EPA",
+      "concern_summary": "Possibly carcinogenic fungicide residues found on produce and wine grapes",
+      "risk_level": "moderate",
+      "categories": ["pesticide", "fungicide", "food residue"],
+      "references": ["IARC Vol 30, 53", "EPA Registration Review"]
+    },
+
+    {
+      "id": "styrenic_plastics_food_contact",
+      "names": ["polystyrene", "ps", "expandable polystyrene", "eps",
+                "styrofoam", "high impact polystyrene", "hips"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Approved for food contact; styrene migration possible",
+      "concern_summary": "Styrene monomer migrates into food especially with hot/fatty foods; probable carcinogen",
+      "risk_level": "moderate",
+      "categories": ["food packaging", "plastic", "disposable containers"],
+      "references": ["IARC Vol 121 (Styrene)", "FDA 21 CFR 177.1640"]
+    },
+
+    {
+      "id": "glycidyl_esters",
+      "names": ["glycidyl esters", "glycidyl fatty acid esters", "glycidol",
+                "2,3-epoxy-1-propanol", "gly", "glycidyl palmitate",
+                "glycidyl stearate", "glycidyl oleate"],
+      "iarc_group": "Group 2A",
+      "fda_status": "EU limits set for infant formula and vegetable oils",
+      "concern_summary": "Probable carcinogen formed during refining of vegetable oils; genotoxic",
+      "risk_level": "moderate",
+      "categories": ["food contaminant", "cooking oil", "processing byproduct"],
+      "references": ["IARC Vol 77 (Glycidol)", "EFSA 2016 Glycidol Opinion"]
+    },
+
+    {
+      "id": "heterocyclic_amines",
+      "names": ["heterocyclic amines", "hca", "haa", "pha iq",
+                "2-amino-1-methyl-6-phenylimidazo[4,5-b]pyridine", "phip",
+                "2-amino-3-methylimidazo[4,5-f]quinoline", "iq",
+                "meiq", "meiqx", "trp-p-1", "trp-p-2",
+                "4-aminobiphenyl"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Not regulated directly; formed during high-temperature cooking",
+      "concern_summary": "Probably carcinogenic compounds formed in well-done meat; linked to colon and breast cancer",
+      "risk_level": "moderate",
+      "categories": ["cooking byproduct", "food contaminant", "grilled meat"],
+      "references": ["IARC Vol 40, 56", "NCI Grilling and Cancer"]
+    },
+
+    {
+      "id": "acrylonitrile",
+      "names": ["acrylonitrile", "an", "vinyl cyanide", "propenenitrile",
+                "2-propenenitrile", "cyanoethylene"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Restricted in food-contact plastics",
+      "concern_summary": "Possibly carcinogenic; migrates from acrylonitrile-based plastic food containers",
+      "risk_level": "moderate",
+      "categories": ["industrial", "plastic", "food packaging"],
+      "references": ["IARC Vol 71 Suppl 7", "FDA 21 CFR 180.22"]
+    },
+
+    {
+      "id": "2_4_d_herbicide",
+      "names": ["2,4-d", "2,4-dichlorophenoxyacetic acid", "weedkiller",
+                "killex", "lawn herbicide", "agent orange component"],
+      "iarc_group": "Group 2B",
+      "fda_status": "Registered pesticide; residue limits in food",
+      "concern_summary": "Possibly carcinogenic herbicide; found in non-organic grain products",
+      "risk_level": "moderate",
+      "categories": ["pesticide", "herbicide", "lawn chemical"],
+      "references": ["IARC Vol 113", "EPA 2,4-D Tolerance Regulation"]
+    },
+
+    {
+      "id": "methylene_chloride",
+      "names": ["methylene chloride", "dichloromethane", "dcm",
+                "methylene bichloride", "methylene dichloride"],
+      "iarc_group": "Group 2A",
+      "fda_status": "Banned in paint strippers for consumer use (2019)",
+      "concern_summary": "Probable carcinogen; banned in consumer paint removers; still in some industrial use",
+      "risk_level": "moderate",
+      "categories": ["solvent", "paint remover", "decaffeination agent"],
+      "references": ["IARC Vol 71", "EPA Final Rule 2019"]
+    },
+
+    {
+      "id": "red_3_erythrosine",
+      "names": ["fd&c red 3", "erythrosine", "ci 45430", "e127",
+                "2',4',5',7'-tetraiodofluorescein"],
+      "iarc_group": "Group 3",
+      "fda_status": "Banned in cosmetics (1990); still allowed in food — revocation pending",
+      "concern_summary": "Thyroid cancer in male rats; banned in cosmetics; FDA proposed food ban 2023",
+      "risk_level": "moderate",
+      "categories": ["food colorant", "cosmetic colorant"],
+      "references": ["FDA 1990 Red 3 Cosmetic Ban", "FDA 2023 Proposed Revocation"]
+    },
+
+    {
+      "id": "dihydroxyacetone",
+      "names": ["dihydroxyacetone", "dha", "1,3-dihydroxy-2-propanone",
+                "glycerone"],
+      "iarc_group": "Not listed",
+      "fda_status": "Approved as cosmetic active ingredient for self-tanning",
+      "concern_summary": "May generate free radicals on UV exposure; concern when inhaled in spray tanning",
+      "risk_level": "low",
+      "categories": ["self-tanner", "cosmetic"],
+      "references": ["FDA 2010 Self-Tanning Advisory", "EWG Cosmetics Database"]
+    },
+
+    {
+      "id": "resorcinol",
+      "names": ["resorcinol", "1,3-benzenediol", "m-dihydroxybenzene",
+                "resorcin", "resorcinnol"],
+      "iarc_group": "Not listed",
+      "fda_status": "Restricted in EU hair dyes; OTC drug at low concentrations",
+      "concern_summary": "Thyroid disruptor; toxic to aquatic life; restricted in hair coloring products",
+      "risk_level": "moderate",
+      "categories": ["hair dye", "cosmetic", "antiseptic"],
+      "references": ["EU Cosmetics Reg Annex III", "SCCS 2010"]
+    },
+
+    {
+      "id": "isopropyl_myristate",
+      "names": ["isopropyl myristate", "ipm", "isopropyl palmitate", "ipp",
+                "isopropyl stearate", "cetyl myristate", "decyl oleate"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS and approved cosmetic ingredient",
+      "concern_summary": "Generally safe emollient; promotes skin penetration of other ingredients",
+      "risk_level": "low",
+      "categories": ["emollient", "cosmetic", "penetration enhancer"],
+      "references": ["CIR 2013 Safety Assessment"]
+    },
+
+    {
+      "id": "styrene_acrylate_copolymers",
+      "names": ["styrene/acrylates copolymer", "styrene acrylate", "acrylates copolymer",
+                "styrene butadiene copolymer"],
+      "iarc_group": "Not listed",
+      "fda_status": "Approved film-forming agent in cosmetics",
+      "concern_summary": "Polymer is generally safe; residual styrene monomer may be present",
+      "risk_level": "low",
+      "categories": ["cosmetic", "film-forming agent"],
+      "references": ["CIR 2009 Assessment"]
+    },
+
+    {
+      "id": "chlorhexidine",
+      "names": ["chlorhexidine", "chlorhexidine gluconate", "chlorhexidine digluconate",
+                "chlorhexidine diacetate", "chlorhexidine dihydrochloride"],
+      "iarc_group": "Not listed",
+      "fda_status": "OTC drug for oral rinse; prescription antiseptic",
+      "concern_summary": "Severe allergic reactions possible; disrupts oral microbiome with long-term use",
+      "risk_level": "low",
+      "categories": ["antimicrobial", "oral care", "antiseptic"],
+      "references": ["FDA Monograph", "SCCS 2012"]
+    },
+
+    {
+      "id": "propolis",
+      "names": ["propolis", "bee glue", "bee resin", "propolis extract",
+                "propolis wax"],
+      "iarc_group": "Not listed",
+      "fda_status": "Not approved as drug; used in dietary supplements and cosmetics",
+      "concern_summary": "Generally safe; strong contact allergen; may contain heavy metals from environment",
+      "risk_level": "low",
+      "categories": ["natural extract", "cosmetic", "supplement"],
+      "references": ["CIR 2017", "EFSA 2017"]
+    },
+
+    {
+      "id": "carmine_cochineal",
+      "names": ["carmine", "cochineal", "carminic acid", "e120", "ci 75470",
+                "natural red 4", "crimson lake", "carmine lake"],
+      "iarc_group": "Not listed",
+      "fda_status": "Approved colorant; requires labeling due to allergic reactions",
+      "concern_summary": "Severe allergic/anaphylactic reactions reported; must be declared on label since 2011",
+      "risk_level": "low",
+      "categories": ["natural colorant", "food colorant", "cosmetic colorant"],
+      "references": ["FDA 2011 Final Rule on Carmine Labeling"]
+    },
+
+    {
+      "id": "quaternium_18",
+      "names": ["quaternium-18", "quaternium-15", "quaternium-26",
+                "dicocoylethyl hydroxyethylmonium methosulfate"],
+      "iarc_group": "Not listed",
+      "fda_status": "Restricted; quaternium-15 is a formaldehyde releaser",
+      "concern_summary": "Quaternium-15 releases formaldehyde; causes contact allergies and dermatitis",
+      "risk_level": "moderate",
+      "categories": ["conditioning agent", "preservative", "cosmetic"],
+      "references": ["CIR", "EU Cosmetics Annex III"]
+    },
+
+    {
+      "id": "mica_cosmetic",
+      "names": ["mica", "potassium aluminum silicate", "ci 77019",
+                "synthetic fluorphlogopite", "mica powder"],
+      "iarc_group": "Not listed",
+      "fda_status": "Approved colorant/filler; child labor concerns in mining",
+      "concern_summary": "Inhalation risk in occupational settings; may contain trace asbestos; ethical sourcing concerns",
+      "risk_level": "low",
+      "categories": ["cosmetic colorant", "filler", "eyeshadow", "highlighter"],
+      "references": ["IARC Vol 42 (Mica)", "WHO 2005 Mica Review"]
+    },
+
+    {
+      "id": "silica",
+      "names": ["silica", "silicon dioxide", "e551", "amorphous silica",
+                "crystalline silica", "quartz", "fumed silica"],
+      "iarc_group": "Group 1",
+      "fda_status": "GRAS in amorphous form; crystalline form is carcinogenic by inhalation",
+      "concern_summary": "Crystalline silica (quartz) is a known lung carcinogen by inhalation; amorphous is safe in food",
+      "risk_level": "low",
+      "categories": ["food additive", "anti-caking", "cosmetic"],
+      "references": ["IARC Vol 68, 100C (Crystalline Silica)"]
+    },
+
+    {
+      "id": "styrene_oxide_metabolite",
+      "names": ["caprolactam", "nylon monomer", "hexano-6-lactam",
+                "azepan-2-one"],
+      "iarc_group": "Group 3",
+      "fda_status": "Approved in food-contact nylon",
+      "concern_summary": "Not classifiable as carcinogen; migrates from nylon food packaging",
+      "risk_level": "low",
+      "categories": ["food packaging", "plastic"],
+      "references": ["IARC Vol 39, 71 Suppl 7"]
+    },
+
+    {
+      "id": "artificial_vanilla",
+      "names": ["vanillin", "ethyl vanillin", "artificial vanilla", "coumarin",
+                "vanilla extract", "e330"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS as food flavoring",
+      "concern_summary": "Generally safe flavoring; synthetic versions preferred over coumarin-containing natural tonka bean",
+      "risk_level": "low",
+      "categories": ["flavoring", "food additive"],
+      "references": ["FDA GRAS 21 CFR 182.60"]
+    },
+
+    {
+      "id": "stearic_acid_palmitic",
+      "names": ["stearic acid", "palmitic acid", "myristic acid", "lauric acid",
+                "capric acid", "caprylic acid", "fatty acids"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "Naturally occurring fatty acids; generally safe; no carcinogenicity concerns",
+      "risk_level": "low",
+      "categories": ["fatty acid", "emollient", "food additive", "cosmetic"],
+      "references": ["FDA GRAS", "CIR 1987"]
+    },
+
+    {
+      "id": "glycerin_glycerol",
+      "names": ["glycerin", "glycerol", "glycerine", "1,2,3-propanetriol",
+                "propanetriol", "e422"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "Widely used safe humectant; no safety concerns at normal use levels",
+      "risk_level": "low",
+      "categories": ["humectant", "solvent", "food additive", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 182.1320"]
+    },
+
+    {
+      "id": "citric_acid",
+      "names": ["citric acid", "e330", "2-hydroxypropane-1,2,3-tricarboxylic acid"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "Naturally occurring acid; generally safe; no carcinogenicity concerns",
+      "risk_level": "low",
+      "categories": ["acid", "preservative", "flavoring", "cosmetic"],
+      "references": ["FDA GRAS 21 CFR 184.1033"]
+    },
+
+    {
+      "id": "water",
+      "names": ["water", "aqua", "eau", "distilled water", "purified water",
+                "deionized water", "demineralized water"],
+      "iarc_group": "Not listed",
+      "fda_status": "GRAS",
+      "concern_summary": "No safety concerns",
+      "risk_level": "low",
+      "categories": ["solvent", "cosmetic base", "food"],
+      "references": []
     }
   ]
 }

@@ -59,14 +59,14 @@ class PubChemClient:
         try:
             async with httpx.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.get(url)
-                if resp.status_code == 404:
+                if resp.status_code in (400, 404):
                     return None
                 resp.raise_for_status()
                 data = resp.json()
                 cids = data.get("IdentifierList", {}).get("CID", [])
                 return str(cids[0]) if cids else None
         except Exception as exc:
-            logger.warning("[PubChem] CID lookup failed for '%s': %s", name, exc)
+            logger.debug("[PubChem] CID lookup failed for '%s': %s", name, exc)
             return None
 
     async def _fetch_section(self, cid: str, heading: str) -> Optional[str]:
@@ -79,12 +79,14 @@ class PubChemClient:
         try:
             async with httpx.AsyncClient(timeout=self._timeout) as client:
                 resp = await client.get(url, params=params)
-                if resp.status_code == 404:
+                # 404 = compound exists but section not present
+                # 400 = section heading not found for this compound (PubChem's way of saying "no data")
+                if resp.status_code in (400, 404):
                     return None
                 resp.raise_for_status()
                 return _extract_text(resp.json())
         except Exception as exc:
-            logger.warning(
+            logger.debug(
                 "[PubChem] Section '%s' fetch failed for CID %s: %s", heading, cid, exc
             )
             return None

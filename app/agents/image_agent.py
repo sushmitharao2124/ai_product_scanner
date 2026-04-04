@@ -73,12 +73,14 @@ class ImageAgent(BaseAgent):
         self._chain = self._llm | StrOutputParser() | RunnableLambda(_parse_json_response)
 
     async def _execute(self, context: PipelineContext) -> PipelineContext:
-        # 1. Download image bytes from WhatsApp
-        image_bytes = await self._whatsapp.download_media(context.media_id)
-        context.image_bytes = image_bytes
+        # 1. Use pre-loaded bytes if available (e.g. direct /scan API call),
+        #    otherwise download from WhatsApp using the media_id.
+        if context.image_bytes is None:
+            context.image_bytes = await self._whatsapp.download_media(context.media_id)
+        image_bytes = context.image_bytes
 
         # 2. Build a multimodal HumanMessage (text + base64 image)
-        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+        image_b64 = base64.b64encode(context.image_bytes).decode("utf-8")
         message = HumanMessage(
             content=[
                 {"type": "text", "text": _VISION_PROMPT},

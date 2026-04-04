@@ -35,9 +35,17 @@ class CarcinogenDatabase:
         record = self._index.get(normalized)
 
         if not record:
-            # Partial match: check if any known name appears as substring
+            # Partial match: known name must be at least 5 chars to avoid
+            # false positives (e.g. "ota" matching inside unrelated words).
+            # Match only on word boundaries using space-split tokens.
+            norm_tokens = set(normalized.split())
             for known_name, rec in self._index.items():
-                if known_name in normalized or normalized in known_name:
+                if len(known_name) < 5:
+                    continue
+                known_tokens = set(known_name.split())
+                # Accept if all tokens of the known name appear in the ingredient
+                # OR all tokens of the ingredient appear in the known name
+                if known_tokens.issubset(norm_tokens) or norm_tokens.issubset(known_tokens):
                     record = rec
                     break
 

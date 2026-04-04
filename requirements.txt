@@ -20,3 +20,6 @@ python-dotenv>=1.0.0
 # Testing
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
+
+# Optional — Gradio web UI (python ui.py)
+# gradio>=4.0.0

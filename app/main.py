@@ -12,7 +12,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import PlainTextResponse
 
 from app.config import settings
@@ -151,6 +151,49 @@ async def _handle_text(sender_phone: str, message_id: str) -> None:
         "_Tip: Take a clear, close-up photo of the back of the product where the "
         "ingredients are listed._",
     )
+
+
+# ---------------------------------------------------------------------------
+# Direct scan endpoint — no WhatsApp required
+# ---------------------------------------------------------------------------
+@app.post("/scan")
+async def scan_product(file: UploadFile = File(...)):
+    """
+    Upload a product image directly and receive a safety analysis.
+    No WhatsApp account needed — great for testing and development.
+
+    Usage:
+        curl -X POST http://localhost:8000/scan \\
+             -F "file=@/path/to/product.jpg"
+    """
+    if not file.content_type or not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="File must be an image (JPEG, PNG, etc.)")
+
+    image_bytes = await file.read()
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty")
+
+    result = await _pipeline.run_with_bytes(image_bytes)
+    return {
+        "run_id": result.run_id,
+        "success": result.success,
+        "message": result.formatted_message,
+        "risk_level": result.risk_profile.overall_risk.value if result.risk_profile else "unknown",
+        "flagged_ingredients": [
+            {
+                "name": r.ingredient.name,
+                "risk_level": r.risk_level.value,
+                "iarc_group": r.iarc_group.value,
+                "concern": r.concern_summary,
+            }
+            for r in (result.risk_profile.flagged_ingredients if result.risk_profile else [])
+        ],
+        "alternatives": [
+            {"product": a.product_name, "brand": a.brand, "reason": a.reason}
+            for a in (result.alternatives or [])
+        ],
+        "error": result.error_message,
+    }
 
 
 # ---------------------------------------------------------------------------

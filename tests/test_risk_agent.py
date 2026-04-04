@@ -42,12 +42,18 @@ async def test_risk_agent_safe_ingredients(db):
     context = PipelineContext(
         sender_phone="123",
         media_id="m1",
-        raw_ingredients=["water", "aloe vera", "vitamin e"],
+        raw_ingredients=["glycerin", "citric acid", "xanthan gum"],
     )
     result = await agent.run(context)
 
+    # All three are in the DB as low-risk — overall should be LOW
     assert result.risk_profile.overall_risk == RiskLevel.LOW
-    assert len(result.risk_profile.flagged_ingredients) == 0
+    # No HIGH or MODERATE ingredients should be flagged
+    high_or_moderate = [
+        f for f in result.risk_profile.flagged_ingredients
+        if f.risk_level in (RiskLevel.HIGH, RiskLevel.MODERATE)
+    ]
+    assert len(high_or_moderate) == 0
 
 
 @pytest.mark.asyncio

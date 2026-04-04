@@ -25,16 +25,16 @@ def test_partial_match(db):
 
 
 def test_unknown_ingredient(db):
-    result = db.lookup("totally_safe_ingredient_xyz")
+    result = db.lookup("totally_safe_ingredient_xyz_qwerty")
     assert result is None
 
 
 def test_batch_lookup(db):
-    results = db.batch_lookup(["formaldehyde", "water", "methylparaben"])
+    results = db.batch_lookup(["formaldehyde", "methylparaben"])
     names = [r.ingredient.normalized_name for r in results]
     assert "formaldehyde" in names
     assert "methylparaben" in names
-    assert len(results) == 2  # "water" is not in the DB
+    assert len(results) == 2
 
 
 def test_high_risk_ingredient(db):

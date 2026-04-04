@@ -49,16 +49,29 @@ class ScannerPipeline:
             FormatterAgent(),
         ]
 
+    async def run_with_bytes(self, image_bytes: bytes, sender_phone: str = "local") -> ScanResult:
+        """
+        Run the pipeline with raw image bytes instead of a WhatsApp media_id.
+        Use this for the direct /scan REST endpoint, CLI, or Gradio UI.
+        """
+        context = PipelineContext(
+            sender_phone=sender_phone,
+            media_id="local",
+            image_bytes=image_bytes,
+        )
+        return await self._run_context(context)
+
     async def run(self, sender_phone: str, media_id: str) -> ScanResult:
         context = PipelineContext(sender_phone=sender_phone, media_id=media_id)
-        logger.info("Pipeline started — run_id=%s sender=%s", context.run_id, sender_phone)
+        return await self._run_context(context)
+
+    async def _run_context(self, context: PipelineContext) -> ScanResult:
+        logger.info("Pipeline started — run_id=%s sender=%s", context.run_id, context.sender_phone)
 
         for agent in self._agents:
             context = await agent.run(context)
-            # If a critical agent failed and subsequent agents can't recover, break early
             if context.stage_failed and context.stage_failed == "ImageAgent":
-                # No point running downstream agents without product data
-                context = await self._agents[-1].run(context)  # formatter for error msg
+                context = await self._agents[-1].run(context)
                 break
 
         logger.info(
@@ -71,6 +84,8 @@ class ScannerPipeline:
             run_id=context.run_id,
             success=context.stage_failed is None,
             formatted_message=context.formatted_message or "Analysis could not be completed.",
+            product_name=context.product_name,
+            product_category=context.product_category,
             risk_profile=context.risk_profile,
             alternatives=context.alternatives,
             error_message="; ".join(context.errors) if context.errors else None,

@@ -46,6 +46,65 @@ _FALLBACK: dict[str, list[tuple[str, str]]] = {
         ("Daily Moisturizing Lotion", "Aveeno"),
         ("Sensitive Skin Lotion", "Cetaphil"),
     ],
+    "toothpaste": [
+        ("Fluoride Toothpaste (SLS-free)", "Tom's of Maine"),
+        ("Natural Whitening Toothpaste", "Burt's Bees"),
+        ("Charcoal Whitening Toothpaste (SLS-free)", "Hello"),
+    ],
+    "tooth": [
+        ("Fluoride Toothpaste (SLS-free)", "Tom's of Maine"),
+        ("Natural Whitening Toothpaste", "Burt's Bees"),
+        ("Sensodyne Pronamel Gentle Whitening", "Sensodyne"),
+    ],
+    "oral": [
+        ("Fluoride Toothpaste (SLS-free)", "Tom's of Maine"),
+        ("Natural Whitening Toothpaste", "Burt's Bees"),
+        ("Children's Fluoride Toothpaste", "Jack N' Jill"),
+    ],
+    "soap": [
+        ("Pure Castile Soap", "Dr. Bronner's"),
+        ("Sensitive Skin Bar Soap", "Dove"),
+        ("Natural Bar Soap", "Seventh Generation"),
+    ],
+    "body wash": [
+        ("Pure Castile Liquid Soap", "Dr. Bronner's"),
+        ("Sensitive Skin Body Wash", "Cetaphil"),
+        ("Natural Body Wash", "Attitude"),
+    ],
+    "conditioner": [
+        ("Free & Clear Hair Conditioner", "Pharmaceutical Specialties"),
+        ("Natural Conditioner", "SheaMoisture"),
+    ],
+    "makeup": [
+        ("Mineral Foundation", "Bare Minerals"),
+        ("Clean Foundation", "RMS Beauty"),
+    ],
+    "lipstick": [
+        ("Natural Lipstick", "Juice Beauty"),
+        ("Clean Lipstick", "Ilia Beauty"),
+    ],
+    "mascara": [
+        ("Natural Mascara", "W3LL People"),
+        ("Clean Mascara", "Ilia Beauty"),
+    ],
+    "moisturizer": [
+        ("Moisturizing Cream", "CeraVe"),
+        ("Natural Moisturizer", "Acure"),
+    ],
+    "cream": [
+        ("Moisturizing Cream", "CeraVe"),
+        ("Natural Face Cream", "Weleda"),
+        ("Sensitive Skin Cream", "La Roche-Posay"),
+    ],
+    "hair": [
+        ("Natural Hair Care", "SheaMoisture"),
+        ("Free & Clear Shampoo", "Pharmaceutical Specialties"),
+    ],
+    "baby": [
+        ("Natural Baby Wash", "Babyganics"),
+        ("Baby Lotion", "Earth Mama"),
+        ("Sensitive Baby Wipes", "WaterWipes"),
+    ],
 }
 
 
@@ -56,8 +115,13 @@ class RecommendationAgent(BaseAgent):
         self._off = off_client
 
     async def _execute(self, context: PipelineContext) -> PipelineContext:
-        # Only suggest alternatives for MODERATE or HIGH risk products
-        if not context.risk_profile or context.risk_profile.overall_risk == RiskLevel.LOW:
+        # Suggest alternatives whenever any ingredients are flagged (even low-risk ones)
+        # or when overall risk is MODERATE/HIGH
+        has_flagged = context.risk_profile and len(context.risk_profile.flagged_ingredients) > 0
+        is_risky = context.risk_profile and context.risk_profile.overall_risk in (
+            RiskLevel.MODERATE, RiskLevel.HIGH
+        )
+        if not (has_flagged or is_risky):
             context.alternatives = []
             return context
 
