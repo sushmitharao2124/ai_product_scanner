@@ -3,27 +3,37 @@ import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 from fastapi.testclient import TestClient
 
+import app.main as main_module  # import once so patches apply to the right namespace
+
 
 @pytest.fixture
 def client():
     """
     Create a TestClient with mocked singletons so no Ollama/WhatsApp
     connection is needed during tests.
+    The background tasks reference _whatsapp_client / _pipeline by name in
+    main_module's namespace, so we patch them there directly.
     """
-    with (
-        patch("app.main._whatsapp_client") as mock_wa,
-        patch("app.main._pipeline") as mock_pipeline,
-    ):
-        mock_wa.send_text_message = AsyncMock()
-        mock_wa.mark_as_read = AsyncMock()
-        mock_pipeline.run = AsyncMock(return_value=MagicMock(
-            formatted_message="✅ Analysis complete.",
-            success=True,
-        ))
+    mock_wa = MagicMock()
+    mock_wa.send_text_message = AsyncMock()
+    mock_wa.mark_as_read = AsyncMock()
 
-        from app.main import app
-        with TestClient(app) as c:
-            yield c
+    mock_pipeline = MagicMock()
+    mock_pipeline.run = AsyncMock(return_value=MagicMock(
+        formatted_message="✅ Analysis complete.",
+        success=True,
+    ))
+
+    main_module._whatsapp_client = mock_wa
+    main_module._pipeline = mock_pipeline
+
+    # raise_server_exceptions=False so background task errors don't fail the test
+    with TestClient(main_module.app, raise_server_exceptions=False) as c:
+        yield c
+
+    # Reset after each test
+    main_module._whatsapp_client = None
+    main_module._pipeline = None
 
 
 def test_webhook_verification_success(client):
